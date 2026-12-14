@@ -4,4 +4,4 @@ numpy==2.5.2
 pandas==3.1.2
 matplotlib==3.11.2
 seaborn==0.13.2
-pymysql==1.1.2
+pymysql==2.2.8
