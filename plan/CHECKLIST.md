@@ -64,7 +64,7 @@ Each checkpoint is 3–4 questions you write yourself from the week you're re-te
 - [x] GitHub account exists and you can log in (gh CLI authed as `Draft-Station`)
 - [x] Repo `data-analytics-journey` created on GitHub (public, pushed)
 - [x] Repo cloned locally, `git status` runs clean
-- [ ] SQL engine installed (SQL Server Express — install running)
+- [x] SQL engine installed: MySQL 8.0.46, service `MySQL80` running on port 3306
 - [ ] You can connect to the DB and run `SELECT 1`
 - [ ] Sales database restored/attached from the DataWithBaraa `01_datasets` folder
 - [x] Folder structure committed: `01-sql/ 02-solo/ 03-bi/ plan/`
