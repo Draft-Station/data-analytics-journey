@@ -1,0 +1,7 @@
+# Environment that actually ran on this machine (Python 3.14.7, Windows).
+# Install: python -m pip install -r tools/requirements.txt
+numpy==2.5.2
+pandas==3.1.2
+matplotlib==3.11.2
+seaborn==0.13.2
+pymysql==1.1.2
