@@ -11,7 +11,7 @@
 Rule: tick `[x]` only if you can do the item **without looking it up**. If you needed notes, it stays `[ ]`.
 Rule: `[-]` means you proved it once, cold. Not "I think I've seen this".
 
-Progress: `Setup 11/13 · Excel _/16 · Week 1 _/31 · Week 2 _/20 · Week 3 _/30 · Week 4 _/15 · Week 5 _/24 · Week 6 _/10 · Total 11/158`
+Progress: `Setup 11/13 · Excel _/18 · Week 1 _/31 · Week 2 _/20 · Week 3 _/30 · Week 4 _/15 · Week 5 _/24 · Week 6 _/10 · Total 11/161`
 
 ---
 
