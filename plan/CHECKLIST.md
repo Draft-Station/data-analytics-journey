@@ -57,18 +57,19 @@ Each checkpoint is 3–4 questions you write yourself from the week you're re-te
 
 ## Week 0 — Setup (do once, ~2 h)
 
-- [ ] Python 3.12 installed, `python --version` returns 3.12.x
-- [ ] VS Code installed with Python + Jupyter extensions
-- [ ] Git installed, `git --version` works
-- [ ] GitHub account exists and you can log in
-- [ ] Repo `data-analytics-journey` created on GitHub
-- [ ] Repo cloned locally, `git status` runs clean
-- [ ] SQL engine installed (SQL Server Express, or DuckDB if install fights you >45 min)
+- [x] Python 3.12+ installed (`python --version` → 3.14.7 on `C:\Python314`)
+- [x] VS Code installed (1.149.0)
+- [ ] VS Code has the Python + Jupyter extensions enabled
+- [x] Git installed (`git --version` → 2.55.0)
+- [x] GitHub account exists and you can log in (gh CLI authed as `Draft-Station`)
+- [x] Repo `data-analytics-journey` created on GitHub (public, pushed)
+- [x] Repo cloned locally, `git status` runs clean
+- [ ] SQL engine installed (SQL Server Express — install running)
 - [ ] You can connect to the DB and run `SELECT 1`
 - [ ] Sales database restored/attached from the DataWithBaraa `01_datasets` folder
-- [ ] Folder structure committed: `01-sql/ 02-python/ 03-bi/ notes/`
-- [ ] `notes/blockers.md` created (park questions here after 30 min stuck)
-- [ ] You have made one commit and pushed it
+- [x] Folder structure committed: `01-sql/ 02-solo/ 03-bi/ plan/`
+- [x] `notes/blockers.md` created (park questions here after 30 min stuck)
+- [x] You have made one commit and pushed it
 
 ---
 
