@@ -11,7 +11,7 @@
 Rule: tick `[x]` only if you can do the item **without looking it up**. If you needed notes, it stays `[ ]`.
 Rule: `[-]` means you proved it once, cold. Not "I think I've seen this".
 
-Progress: `Setup 11/13 · Week 1 _/31 · Week 2 _/20 · Week 3 _/30 · Week 4 _/15 · Week 5 _/24 · Week 6 _/10 · Total 11/142`
+Progress: `Setup 11/13 · Excel _/16 · Week 1 _/31 · Week 2 _/20 · Week 3 _/30 · Week 4 _/15 · Week 5 _/24 · Week 6 _/10 · Total 11/158`
 
 ---
 
@@ -70,6 +70,50 @@ Each checkpoint is 3–4 questions you write yourself from the week you're re-te
 - [x] Folder structure committed: `01-sql/ 02-solo/ 03-bi/ plan/`
 - [x] `notes/blockers.md` created (park questions here after 30 min stuck)
 - [x] You have made one commit and pushed it
+
+---
+
+## Week 0.5 — Excel Essentials (1 day, ~5 h)
+
+You were right that spreadsheet fluency is the floor. But it is a **door handle, not a door** — so it gets one day, not one week.
+
+Rationale, stated plainly:
+
+- Excel is where interviewers assume you are literate. Not knowing `XLOOKUP` or a pivot table gets you filtered before SQL is ever tested.
+- Excel is **not** where cleaning scales. Cleaning 60,398 rows by hand is `Ctrl+F` archaeology, and nothing you do is repeatable or reviewable. Cleaning belongs in SQL or Python — which is why this block ends with you cleaning one table in Excel and then in SQL and feeling the difference.
+- The real bridge is **Power Query**. It exists in Excel and in Power BI with the same engine and the same UI, so a day spent on it pays out twice.
+
+Source: any current YouTube crash course, or Excel's own `Help → Show Training`. Don't buy a course.
+
+### Structure and hygiene
+- [ ] Convert a range to a real Table (`Ctrl+T`) and explain why structured references beat `$A$1:$Z999`
+- [ ] Find the row count and check for blank rows in the middle of a dataset
+- [ ] `Remove Duplicates`, `Text to Columns`, `TRIM` / `CLEAN` to strip stray spaces
+- [ ] Data Validation dropdown on one column, and Conditional Formatting to flag a bad value
+
+### Lookup and aggregate
+- [ ] `XLOOKUP` on a single key
+- [ ] `VLOOKUP` and its two hard limits (left-only, breaks when a column is inserted)
+- [ ] `XLOOKUP` with `if_not_found` instead of wrapping it in `IFERROR`
+- [ ] `SUMIFS` / `COUNTIFS` / `AVERAGEIFS` with two or more criteria
+- [ ] `IF` / `IFS` — one level of nesting max, and know when to switch to a lookup table instead
+
+### Pivot tables
+- [ ] Build a pivot: row field, value field, filter field
+- [ ] Show value as % of grand total, and group a date column into months
+- [ ] Add a slicer, change the source data, and refresh without rebuilding the pivot
+- [ ] Produce the **same number** twice: once with a pivot, once with `SUMIFS`. They must match.
+
+### Power Query (the bridge to Week 5)
+- [ ] `Data → Get Data → From Text/CSV`, then change types, remove columns, and `Close & Load`
+- [ ] Merge two tables on a key inside Power Query
+- [ ] Explain in one sentence why Power Query output survives a refresh but a manually-cleaned sheet doesn't
+
+### The comparison task (the whole point)
+- [ ] Open `reference/01_datasets/csv-files/bronze.crm_cust_info.csv` in Excel. Clean it: dedupe, trim names, normalise gender and marital status.
+- [ ] Write 3 sentences: what took the longest, and what you'd have to redo if the file arrived again next month with 20,000 new rows.
+
+**Explicitly skip:** VBA and macros, financial modelling, Excel charts (Power BI does charts better), pivot charts, what-if analysis. None of it is on the 6-week critical path.
 
 ---
 
