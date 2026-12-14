@@ -11,7 +11,7 @@
 Rule: tick `[x]` only if you can do the item **without looking it up**. If you needed notes, it stays `[ ]`.
 Rule: `[-]` means you proved it once, cold. Not "I think I've seen this".
 
-Progress: `Setup 11/13 · Excel _/18 · Week 1 _/31 · Week 2 _/20 · Week 3 _/30 · Week 4 _/15 · Week 5 _/24 · Week 6 _/10 · Total 11/161`
+Progress: `Setup 11/13 · Excel _/18 · Week 1 _/31 · Week 2 _/20 · Week 3 _/41 · Week 4 _/15 · Week 5 _/24 · Week 6 _/10 · Total 11/172`
 
 ---
 
@@ -214,6 +214,24 @@ Source: DataWithBaraa `07`–`13`
 - [ ] Distinguish statistical significance from practical effect size
 - [ ] Define a guardrail metric and why it can veto a "winning" test
 - [ ] Write an honest **inconclusive** recommendation
+
+### NumPy (do this before pandas — ~3 h)
+
+pandas is a wrapper around NumPy, so the two things that confuse everyone in pandas (`axis=`, and "why is there a loop in my code?") are NumPy concepts. Learn the subset below, not the library.
+
+- [ ] Create arrays: `np.array`, `np.zeros`, `np.ones`, `np.arange`, `np.linspace`; check `.shape` and `.dtype`
+- [ ] 2D arrays: `reshape`, slice rows vs columns, and state which `axis=` a column-wise sum uses
+- [ ] Vectorised arithmetic on a whole array instead of a `for` loop, and know why it's faster
+- [ ] Boolean masking: `arr[arr > x]`, combine conditions with `&` / `|`, and explain why `and` / `or` fail here
+- [ ] `np.where` for if/else across an array — recognise it as the same idea as SQL `CASE WHEN`
+- [ ] Aggregations with `axis`: `sum`, `mean`, `median`, `std`, `min`, `max`
+- [ ] `np.nan`, `np.isnan`, and why plain `mean()` returns `nan` while `np.nanmean()` doesn't
+- [ ] Broadcasting: subtract a column's mean from that column in one line, no loop
+- [ ] `np.percentile(arr, [25, 50, 75])` — an IQR in one call, no manual sorting
+- [ ] `np.random.default_rng()` + `normal` / `choice` to simulate an A/B test where you already know the true lift
+- [ ] Know when to leave pandas for NumPy: `df.to_numpy()`, a custom stat function, or something pandas has no method for
+
+**Skip:** `einsum`, structured arrays, FFT, linear algebra decompositions, writing C extensions, `np.matrix`. None of it appears in analyst work.
 
 ### pandas
 - [ ] Load a CSV and inspect `shape`, `dtypes`, `head`
