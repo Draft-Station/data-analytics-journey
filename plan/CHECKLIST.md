@@ -11,7 +11,7 @@
 Rule: tick `[x]` only if you can do the item **without looking it up**. If you needed notes, it stays `[ ]`.
 Rule: `[-]` means you proved it once, cold. Not "I think I've seen this".
 
-Progress: `Setup _/12 · Week 1 _/31 · Week 2 _/20 · Week 3 _/30 · Week 4 _/15 · Week 5 _/24 · Week 6 _/10 · Total _/142`
+Progress: `Setup 11/13 · Week 1 _/31 · Week 2 _/20 · Week 3 _/30 · Week 4 _/15 · Week 5 _/24 · Week 6 _/10 · Total 11/142`
 
 ---
 
@@ -65,8 +65,8 @@ Each checkpoint is 3–4 questions you write yourself from the week you're re-te
 - [x] Repo `data-analytics-journey` created on GitHub (public, pushed)
 - [x] Repo cloned locally, `git status` runs clean
 - [x] SQL engine installed: MySQL 8.0.46, service `MySQL80` running on port 3306
-- [ ] You can connect to the DB and run `SELECT 1`
-- [ ] Sales database restored/attached from the DataWithBaraa `01_datasets` folder
+- [x] You can connect to the DB and run `SELECT 1` (`root` / `root` @ 127.0.0.1:3306)
+- [x] Sales database loaded from the DataWithBaraa `01_datasets` folder — 17 tables, 330,364 rows in `bronze` / `silver` / `gold`
 - [x] Folder structure committed: `01-sql/ 02-solo/ 03-bi/ plan/`
 - [x] `notes/blockers.md` created (park questions here after 30 min stuck)
 - [x] You have made one commit and pushed it
