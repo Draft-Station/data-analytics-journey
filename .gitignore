@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data (keep small samples only)
+*.db
+*.duckdb
+*.sqlite
+*.bak
+*.mdf
+*.ldf
+data/raw/
+
+# Secrets
+.env
+*.key
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/settings.json
+
+# Power BI
+*.pbix~
+~$*
