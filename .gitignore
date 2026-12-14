@@ -29,3 +29,6 @@ Thumbs.db
 # Power BI
 *.pbix~
 ~$*
+
+# Cloned reference material (not mine to publish)
+reference/
