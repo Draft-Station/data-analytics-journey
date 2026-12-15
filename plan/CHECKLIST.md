@@ -11,7 +11,7 @@
 Rule: tick `[x]` only if you can do the item **without looking it up**. If you needed notes, it stays `[ ]`.
 Rule: `[-]` means you proved it once, cold. Not "I think I've seen this".
 
-Progress: `Setup 12/15 · Excel _/20 · Week 1 _/31 · Week 2 _/20 · Week 3 _/41 · Week 4 _/15 · Week 5 _/24 · Week 6 _/10 · Total 12/176`
+Progress: `Setup 14/15 · Excel _/20 · Week 1 _/31 · Week 2 _/20 · Week 3 _/41 · Week 4 _/15 · Week 5 _/24 · Week 6 _/10 · Total 14/176`
 
 ---
 
@@ -60,8 +60,8 @@ Each checkpoint is 3–4 questions you write yourself from the week you're re-te
 - [x] Python 3.12+ installed (`python --version` → 3.14.7 on `C:\Python314`)
 - [x] VS Code installed (1.149.0)
 - [x] VS Code has the Python + Jupyter extensions enabled (`ms-toolsai.jupyter`)
-- [ ] A `.ipynb` opens in VS Code with the Python 3.14 kernel selected
-- [ ] First notebook cell runs `import pandas as pd; pd.__version__` → `3.1.2`
+- [x] A `.ipynb` opens in VS Code with the Python 3.14 kernel selected (kernel `data-analytics` → `C:\Python314\python.exe`; notebook executes headless, verified)
+- [x] First notebook cell runs `import pandas as pd; pd.__version__` → `3.1.2` (verified: `00-environment-check.ipynb` → `(18493, 7)`, `rows_in_fact_sales: 60398`)
 - [x] Git installed (`git --version` → 2.55.0)
 - [x] GitHub account exists and you can log in (gh CLI authed as `Draft-Station`)
 - [x] Repo `data-analytics-journey` created on GitHub (public, pushed)

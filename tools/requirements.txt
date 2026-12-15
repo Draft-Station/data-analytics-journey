@@ -5,3 +5,7 @@ pandas==3.1.2
 matplotlib==3.11.2
 seaborn==0.13.2
 pymysql==2.2.8
+
+# notebooks
+jupyterlab==4.7.0
+ipykernel==7.4.0
