@@ -43,7 +43,7 @@ bronze.erp_px_cat_g1v2  id, cat, subcat, maintenance
 
 `silver.*` = same columns as `bronze.*`, cleaned, plus `dwh_create_date`.
 
-Row counts: `fact_sales` 60,398 · `dim_customers` 18,484 · `dim_products` 295 · `bronze.crm_cust_info` 18,493 (9 more than silver — duplicates to find).
+Row counts: `fact_sales` 60,398 · `dim_customers` 18,484 · `dim_products` 295 · `bronze.crm_cust_info` 18,493 (9 more than silver: 8 duplicate `cst_id` rows + 1 blank-`cst_id` row that gets dropped).
 
 ## The six queries
 

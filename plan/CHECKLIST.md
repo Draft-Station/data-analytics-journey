@@ -11,7 +11,7 @@
 Rule: tick `[x]` only if you can do the item **without looking it up**. If you needed notes, it stays `[ ]`.
 Rule: `[-]` means you proved it once, cold. Not "I think I've seen this".
 
-Progress: `Setup 11/13 · Excel _/18 · Week 1 _/31 · Week 2 _/20 · Week 3 _/41 · Week 4 _/15 · Week 5 _/24 · Week 6 _/10 · Total 11/172`
+Progress: `Setup 12/15 · Excel _/20 · Week 1 _/31 · Week 2 _/20 · Week 3 _/41 · Week 4 _/15 · Week 5 _/24 · Week 6 _/10 · Total 12/176`
 
 ---
 
@@ -59,7 +59,9 @@ Each checkpoint is 3–4 questions you write yourself from the week you're re-te
 
 - [x] Python 3.12+ installed (`python --version` → 3.14.7 on `C:\Python314`)
 - [x] VS Code installed (1.149.0)
-- [ ] VS Code has the Python + Jupyter extensions enabled
+- [x] VS Code has the Python + Jupyter extensions enabled (`ms-toolsai.jupyter`)
+- [ ] A `.ipynb` opens in VS Code with the Python 3.14 kernel selected
+- [ ] First notebook cell runs `import pandas as pd; pd.__version__` → `3.1.2`
 - [x] Git installed (`git --version` → 2.55.0)
 - [x] GitHub account exists and you can log in (gh CLI authed as `Draft-Station`)
 - [x] Repo `data-analytics-journey` created on GitHub (public, pushed)
@@ -73,22 +75,28 @@ Each checkpoint is 3–4 questions you write yourself from the week you're re-te
 
 ---
 
-## Week 0.5 — Excel Essentials (1 day, ~5 h)
+## Week 0.5 — Spreadsheet literacy (1 day, ~4 h)
 
-You were right that spreadsheet fluency is the floor. But it is a **door handle, not a door** — so it gets one day, not one week.
+Placed here on purpose: **before** SQL, because interviewers assume spreadsheet fluency and it costs one day, not one week. What changes is *what* Excel is used for — consumption, not cleaning.
 
-Rationale, stated plainly:
+### Which tool — decide before you open anything
 
-- Excel is where interviewers assume you are literate. Not knowing `XLOOKUP` or a pivot table gets you filtered before SQL is ever tested.
-- Excel is **not** where cleaning scales. Cleaning 60,398 rows by hand is `Ctrl+F` archaeology, and nothing you do is repeatable or reviewable. Cleaning belongs in SQL or Python — which is why this block ends with you cleaning one table in Excel and then in SQL and feeling the difference.
-- The real bridge is **Power Query**. It exists in Excel and in Power BI with the same engine and the same UI, so a day spent on it pays out twice.
+| Your situation | Tool | Why |
+| --- | --- | --- |
+| One answer, one time, under ~50k rows | Excel pivot / `SUMIFS` | fastest path from question to number |
+| Joining a small reference table by hand | Excel `XLOOKUP` | the lookup table is 20 rows |
+| The same clean-up next month | **Power Query** | one refresh, zero retyping |
+| Over ~50k rows, or needs charts / tests / stats | **pandas in a notebook** | memory, speed, reproducible |
+| Answer must be reviewed, versioned, or shared | **SQL in this repo** | diffable, auditable |
 
-Source: any current YouTube crash course, or Excel's own `Help → Show Training`. Don't buy a course.
+Rule: **if you would have to do it again, it is not an Excel job.**
+
+> Why this block is 4 hours and not a week: `Remove Duplicates` on `bronze.crm_cust_info` (18,493 rows) throws *"There isn't enough memory to complete this action"* on three separate devices. It is not the hardware. Run through Excel's own engine on the same file, the same operation deletes 8 rows in under a second. 18,493 × 7 cells is a fraction of a percent of what Excel holds; the **dialog** is the broken part. So: Power Query for cleaning, pivots for answers. The bug is logged in `notes/blockers.md` instead of being fought.
 
 ### Structure and hygiene
 - [ ] Convert a range to a real Table (`Ctrl+T`) and explain why structured references beat `$A$1:$Z999`
-- [ ] Find the row count and check for blank rows in the middle of a dataset
-- [ ] `Remove Duplicates`, `Text to Columns`, `TRIM` / `CLEAN` to strip stray spaces
+- [ ] `Ctrl+End` to find the last used cell — the check that catches a bloated sheet before it breaks anything
+- [ ] `Text to Columns`, and `TRIM` / `CLEAN` in a helper column then paste-values back
 - [ ] Data Validation dropdown on one column, and Conditional Formatting to flag a bad value
 
 ### Lookup and aggregate
@@ -104,14 +112,16 @@ Source: any current YouTube crash course, or Excel's own `Help → Show Training
 - [ ] Add a slicer, change the source data, and refresh without rebuilding the pivot
 - [ ] Produce the **same number** twice: once with a pivot, once with `SUMIFS`. They must match.
 
-### Power Query (the bridge to Week 5)
-- [ ] `Data → Get Data → From Text/CSV`, then change types, remove columns, and `Close & Load`
-- [ ] Merge two tables on a key inside Power Query
-- [ ] Explain in one sentence why Power Query output survives a refresh but a manually-cleaned sheet doesn't
+### Power Query — the part that replaces manual cleaning
+- [ ] `Data → Get Data → From Text/CSV` → change types, remove columns → `Close & Load`
+- [ ] Remove duplicates on `cst_id` in Power Query — result must be **18,485 rows** (18,493 − 8)
+- [ ] Merge two queries on a key
+- [ ] Refresh proof: add one row to the source CSV, hit `Refresh All`, and the row count changes with no manual work
 
 ### The comparison task (the whole point)
-- [ ] Open `reference/01_datasets/csv-files/bronze.crm_cust_info.csv` in Excel. Clean it: dedupe, trim names, normalise gender and marital status.
-- [ ] Write 3 sentences: what took the longest, and what you'd have to redo if the file arrived again next month with 20,000 new rows.
+- [ ] Clean `bronze.crm_cust_info` in Power Query: dedupe `cst_id`, trim names, normalise `cst_gndr` and `cst_marital_status`, drop the blank-`cst_id` rows. Land on **18,484 rows**.
+- [ ] Time it. In Week 3, do the identical job in pandas and time that.
+- [ ] 3 sentences: which one would you redo next month, and why
 
 **Explicitly skip:** VBA and macros, financial modelling, Excel charts (Power BI does charts better), pivot charts, what-if analysis. None of it is on the 6-week critical path.
 
