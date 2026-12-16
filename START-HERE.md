@@ -22,6 +22,18 @@ Inside a table:
 
 That's the whole structure. Folders hold tables, tables hold rows, rows hold values.
 
+**The full list of what exists — every table, every column, real row counts — is in [`DATA-INVENTORY.md`](DATA-INVENTORY.md).** If you ever wonder "does this table exist?", that file is the answer, not the chat.
+
+The five tables in `gold` that matter first:
+
+| Table | One row is... |
+| --- | --- |
+| `dim_customers` | one customer (name, country, gender, birthdate) |
+| `dim_products` | one product (name, category, cost, product line) |
+| `fact_sales` | one order line (the sales themselves) |
+| `report_customers` | one customer, pre-summarised (orders, spend, recency) |
+| `report_products` | one product, pre-summarised (orders, revenue, recency) |
+
 ## 2. What SQL is
 
 **SQL is a language for asking the cabinet questions.**
@@ -103,11 +115,11 @@ Fifty customers that don't exist. In a report, that is a real error.
 **Lesson:** if you are going to quote a number, count it. Never trust a summary you didn't verify.
 
 ## 9. House rules for the next 3 days
-
 1. Ignore `plan/CHECKLIST.md` and `01-sql/01-eda.md` for now. They are for later, and looking at them now will only make you feel behind. You are not behind.
 2. For every command: run it, then say out loud in one sentence what the output means. If you can't, that's the thing to ask about.
 3. If something takes more than 15 minutes and isn't the exercise itself, stop and ask. Do not grind.
 4. Nothing here is broken. A wrong number or an error message is information, not failure.
+5. Before a new table or dataset is created, you get told its **name, purpose, and row count first**, and it gets added to `DATA-INVENTORY.md`. If it isn't in that file, it doesn't exist.
 
 ## 10. What comes after the five sessions
 
