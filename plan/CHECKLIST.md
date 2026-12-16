@@ -11,7 +11,7 @@
 Rule: tick `[x]` only if you can do the item **without looking it up**. If you needed notes, it stays `[ ]`.
 Rule: `[-]` means you proved it once, cold. Not "I think I've seen this".
 
-Progress: `Setup 14/15 · Excel _/20 · Week 1 _/31 · Week 2 _/20 · Week 3 _/41 · Week 4 _/15 · Week 5 _/24 · Week 6 _/10 · Total 14/176`
+Progress: `Setup 14/15 · Excel _/20 · Week 1 1/31 · Week 2 _/20 · Week 3 _/41 · Week 4 _/15 · Week 5 _/24 · Week 6 _/10 · Total 15/176`
 
 ---
 
@@ -134,7 +134,7 @@ Rule: **if you would have to do it again, it is not an Excel job.**
 Source: DataWithBaraa `01`–`06`
 
 ### Data literacy
-- [ ] Read a schema: list every table, its primary key, its row count
+- [x] Read a schema: list every table, its primary key, its row count (Workbench `gold`: 5 tables; `dim_customers` 18,484 · `dim_products` 295 · `fact_sales` 60,398 · `report_customers` 18,482 · `report_products` 130)
 - [ ] State the **grain** of a table in one sentence ("one row = one order line")
 - [ ] Spot which table is a fact and which are dimensions
 - [ ] Profile a table: row count, distinct counts, min/max dates, null count per column

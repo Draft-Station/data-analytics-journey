@@ -1,47 +1,40 @@
 # NEXT — one task only
 
-**Session 1, task 1 of 4. Ticks: `Read a schema: list every table, its primary key, its row count`.**
+**Session 1, task 2 of 4. Ticks: `State the grain of a table in one sentence` + `Spot which table is a fact and which are dimensions`.**
 
 ## Why this exists
 
-Before you can ask a database anything, you need to know what's in it. Guessing what a table means is how analyses turn out wrong while looking fine. This is the skill that stops that.
+The grain is the answer to **"one row = one what?"**. If you get it wrong, every total is wrong while looking right. Example: if one row in `fact_sales` were one *order*, then counting rows would count orders. If it's one *order line*, counting rows counts lines, and one order with 3 products counts 3 times. Same data, different question — and only the grain tells you which question you're answering.
 
-## Do this
+## Do this — in Workbench, `gold` selected
 
-Open **Command Prompt** and paste this line, then Enter:
+Type and run (`Ctrl+Enter`):
 
-```
-"C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -u root -proot gold
-```
-
-Then type this and press Enter:
-
-```
-SHOW TABLES;
+```sql
+SELECT COUNT(*) AS rows_, COUNT(DISTINCT order_number) AS orders_
+FROM fact_sales;
 ```
 
-Then this:
-
+```sql
+SELECT order_number, COUNT(*) AS lines_
+FROM fact_sales
+GROUP BY order_number
+ORDER BY lines_ DESC
+LIMIT 3;
 ```
-SELECT * FROM dim_customers LIMIT 5;
+
+```sql
+SELECT COUNT(*) AS rows_, COUNT(DISTINCT product_key) AS products_sold
+FROM fact_sales;
 ```
 
-`exit` when done.
+## Then answer
 
-## Then answer, in plain words
+1. **`fact_sales`: one row = one ___**? (Rows vs distinct orders tells you.)
+2. **`dim_products`: one row = one ___?** (Look at it: click it in the left panel.)
+3. **Which of the five `gold` tables is the fact, and which are dimensions?**
+4. **Why are `dim_products` and `fact_sales`'s product count different numbers?** (295 vs 130 — what does that mean?)
 
-1. How many tables are in `gold`?
-2. Looking at the 5 rows: what does **one row** represent? (Say it as "one row = one ___".)
-3. Which column is the unique id for a customer?
+Short answers, your words. Point 4 is the interesting one.
 
-That's it. Three answers. Not a query, not a file — just what you saw.
-
-## Reference
-
-Full table list with row counts: [`DATA-INVENTORY.md`](DATA-INVENTORY.md). Check your answer against it, but look at your own screen first.
-
-## Rules for this task
-
-- Type the commands, don't paste them.
-- 20 minutes maximum. If you're stuck, tell me which line.
-- Do not read ahead into `01-sql/01-eda.md`. It is the Week 1 deliverable and it comes after all 31 boxes, not now.
+No syntax hints from me this time on purpose: the three queries above are complete, so you only have to run them and read the output.
