@@ -75,7 +75,9 @@ Each checkpoint is 3–4 questions you write yourself from the week you're re-te
 
 ---
 
-## Week 0.5 — Spreadsheet literacy (1 day, ~4 h)
+## Side quest — Spreadsheet literacy (spare 45-min blocks, does not block Week 1)
+
+**This is not a gate.** It sits here because it belongs before SQL conceptually, but it is deliberately a side quest: Week 1 proceeds in parallel. Do these in spare blocks, one group at a time. Nothing here is a prerequisite for SQL.
 
 Placed here on purpose: **before** SQL, because interviewers assume spreadsheet fluency and it costs one day, not one week. What changes is *what* Excel is used for — consumption, not cleaning.
 
