@@ -81,6 +81,24 @@ Black screen, no mouse, everything typed. Good for learning, because nothing is 
 
 Workbench is the friendliest of the three: you can click a table and see rows without typing anything.
 
+#### The three errors you will hit in Workbench
+
+| Error | What you typed | Why it fails | Fix |
+| --- | --- | --- | --- |
+| `1046 No database selected` | `SELECT * FROM dim_customers;` | Workbench doesn't know which schema to look in | double-click `gold` in the left panel until it is **bold**, or type `USE gold;` first |
+| `1049 Unknown database 'dim_customers'` | `use dim_customers` | `USE` takes a **schema** (folder), not a table | `USE gold;` |
+| `1064 syntax error` | `use table dim_customers` | there is no `USE TABLE` in SQL | `USE gold;` then `SELECT * FROM dim_customers;` |
+
+Rule: **`USE` picks a folder. `SELECT` reads a table.** Two different things.
+
+#### Fastest way, no typing
+
+1. Double-click `gold` in the left panel — it turns bold.
+2. Right-click `dim_customers` → **Select Rows – Limit 1000**.
+3. Workbench writes `SELECT * FROM gold.dim_customers LIMIT 0, 1000` for you and runs it.
+
+That is the efficient path. Use it to explore, then type the query yourself to learn it.
+
 ### C. DataGrip (installed, 2026.2.3)
 
 1. Open DataGrip → **File → New → Data Source → MySQL**.
