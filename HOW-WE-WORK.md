@@ -22,6 +22,17 @@ Nothing gets added because it seemed useful at the time. NumPy, Excel, notebooks
 
 If step 5 fails twice, we stop the topic and go back one box. That is not failure; it is the plan working.
 
+## How I teach (the loop)
+
+1. **Why** — one sentence, before anything else. If I can't say why, it doesn't get taught.
+2. **Picture** — a concrete example from *your* data. No jargon until you've seen the thing.
+3. **You do** — one small task, typed by you.
+4. **You explain** — in your words, out loud. This is the test, not the query.
+5. **Check** — I confirm it, or correct the misconception (never just the typo).
+6. **Repeat** — every session opens with **3 recall questions** from earlier boxes. Same shape, different numbers. Logged in `notes/recall.md` so nothing gets forgotten.
+
+If step 4 fails, we don't advance. We re-explain with a different picture. That's it.
+
 ## How I answer you
 
 - **Summary first.** What happened, what to do next — a few lines. Nothing else unless it changes what you do.
